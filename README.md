@@ -12,8 +12,6 @@ node ace queue:work --queue=tmdb     # worker, dans un second terminal
 
 ## Ma démarche
 
-*README rédigé avec l'aide de l'IA, faute de temps.*
-
 ### Étape 1 : installer la file
 
 - Ce que j'ai compris du besoin :
@@ -40,11 +38,21 @@ node ace queue:work --queue=tmdb     # worker, dans un second terminal
     - `database/schema.ts` ne contient aucune table de la file.
     - `npm run typecheck` : seulement les deux erreurs qui existaient avant le TP.
 
+### Étape 2 : mettre à jour un film depuis TMDB
+
+- Besoin : mettre à jour un film à partir de son détail TMDB, et n'écrire en base que si quelque chose a changé.
+- Solution :
+    - `app/services/movie_sync_service.ts` : compare les colonnes, sauvegarde seulement s'il y a un changement et renvoie la liste avant / après.
+    - `app/services/tmdb_service.ts` : appel du détail et `toMovieAttributes`, seule conversion TMDB vers le modèle.
+    - `database/seeders/movie_seeder.ts` : utilise la même conversion.
+- IA : le détail TMDB donne la date mondiale. On prend la date de sortie en salle en France (`release_dates`, types 2 et 3).
+- Vérification : `node ace movies:sync 1` répond que le film est déjà à jour.
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
 
-Je n'ai pas créé de skill : une seule étape est faite, aucune tâche ne s'est encore répétée. La création d'un job (file `tmdb`, tentatives, logs) pourrait en devenir une, avec la description « Créer un job `@adonisjs/queue` selon les conventions du projet ».
+Je n'ai pas créé de skill : aucune tâche ne s'est assez répétée pour le justifier. La création d'un job (file `tmdb`, tentatives, logs) pourrait en devenir une, avec la description « Créer un job `@adonisjs/queue` selon les conventions du projet ».
 
 ## Mes réponses aux questions « À savoir expliquer »
 
@@ -63,4 +71,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 2 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 3 et suivantes ne sont pas encore dans ce dépôt.
