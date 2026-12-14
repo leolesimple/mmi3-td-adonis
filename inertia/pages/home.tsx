@@ -10,10 +10,9 @@ type PageProps = InertiaProps<{
   popular: MovieSummary[]
   newest: MovieSummary[]
   topRated: MovieSummary[]
-  upcoming: MovieSummary[]
 }>
 
-export default function Home({ featured, popular, newest, topRated, upcoming }: PageProps) {
+export default function Home({ featured, popular, newest, topRated }: PageProps) {
   return (
     <>
       {featured && (
@@ -36,7 +35,6 @@ export default function Home({ featured, popular, newest, topRated, upcoming }: 
         </section>
       )}
 
-      <MovieRail title="Prochainement au cinéma" movies={upcoming} upcoming />
       <MovieRail title="Populaires en ce moment" movies={popular} />
       <MovieRail title="Dernières sorties" movies={newest} />
       <MovieRail title="Les mieux notés" movies={topRated} />
