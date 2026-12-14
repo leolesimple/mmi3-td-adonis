@@ -26,6 +26,19 @@ const dbConfig = defineConfig({
        */
       useNullAsDefault: true,
 
+      // WAL : le serveur, le worker et les commandes écrivent dans le même fichier
+      pool: {
+        afterCreate: (conn: any, done: any) => {
+          conn.pragma('journal_mode = WAL')
+          done()
+        },
+      },
+
+      // Les tables de la file n'ont rien à faire dans database/schema.ts
+      schemaGeneration: {
+        excludeTables: ['queue_jobs', 'queue_schedules'],
+      },
+
       migrations: {
         /**
          * Sort migration files naturally by filename.
