@@ -56,6 +56,11 @@ node ace queue:work --queue=tmdb     # worker, dans un second terminal
     - `app/jobs/sync_all_movies_job.ts` : met en file un `SyncMovieJob` par film.
 - Vérification : `npm run typecheck` (seulement les erreurs d'origine).
 
+### Étape 4 : planifier la synchronisation
+
+- Solution : `start/scheduler.ts` planifie `SyncAllMoviesJob` à 3h, fuseau `Europe/Paris`. L'enregistrement se fait par le nom du job, un redémarrage ne crée pas de doublon.
+- Vérification : déclenchement réel pas encore vérifié.
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
@@ -83,4 +88,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 4 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 5 et suivantes ne sont pas encore dans ce dépôt.
