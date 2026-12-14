@@ -48,6 +48,14 @@ node ace queue:work --queue=tmdb     # worker, dans un second terminal
 - IA : le détail TMDB donne la date mondiale. On prend la date de sortie en salle en France (`release_dates`, types 2 et 3).
 - Vérification : `node ace movies:sync 1` répond que le film est déjà à jour.
 
+### Étape 3 : les jobs de synchronisation
+
+- Besoin : un job pour un film, un job qui met en file tout le catalogue.
+- Solution :
+    - `app/jobs/sync_movie_job.ts` : file `tmdb`, 4 nouvelles tentatives avec un délai croissant, pas de nouvelle tentative sur un 404, rien si le film a été supprimé.
+    - `app/jobs/sync_all_movies_job.ts` : met en file un `SyncMovieJob` par film.
+- Vérification : `npm run typecheck` (seulement les erreurs d'origine).
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
@@ -61,6 +69,10 @@ Je n'ai pas créé de skill : aucune tâche ne s'est assez répétée pour le ju
 - **Les process** : le serveur web répond aux requêtes et enregistre les planifications en base. Le worker lit la base et exécute les jobs.
 - **File ou cron système** : la file garde les jobs en base, retente seulement celui qui a échoué, et la planification est versionnée avec le code.
 
+### Étape 3 : un job par film
+
+Si TMDB échoue sur un film, seul ce film est retenté. Avec un seul job qui boucle, tout le catalogue serait à refaire.
+
 ## Schéma du parcours d'une alerte
 
 Pas encore fait (étapes 8 et 9).
@@ -71,4 +83,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 3 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 4 et suivantes ne sont pas encore dans ce dépôt.
