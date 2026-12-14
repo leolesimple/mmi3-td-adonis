@@ -8,6 +8,7 @@ node ace migration:run
 node ace db:seed
 npm run dev                          # serveur HTTP
 node ace queue:work --queue=tmdb     # worker, dans un second terminal
+node ace movies:sync 42              # ou --queue, ou --all
 ```
 
 ## Ma démarche
@@ -61,6 +62,11 @@ node ace queue:work --queue=tmdb     # worker, dans un second terminal
 - Solution : `start/scheduler.ts` planifie `SyncAllMoviesJob` à 3h, fuseau `Europe/Paris`. L'enregistrement se fait par le nom du job, un redémarrage ne crée pas de doublon.
 - Vérification : déclenchement réel pas encore vérifié.
 
+### Étape 5 : la commande `movies:sync`
+
+- Solution : `commands/movies_sync.ts` (`<id>`, `--queue`, `--all`), tableau des changements, textes longs tronqués, code de sortie 1 en cas d'erreur.
+- Vérification : sans argument, message d'erreur et code de sortie 1. Avec l'identifiant 1, « déjà à jour ».
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
@@ -88,4 +94,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 5 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 6 et suivantes ne sont pas encore dans ce dépôt.
