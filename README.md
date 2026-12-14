@@ -79,6 +79,16 @@ node ace movies:upcoming             # ou --queue
     - `database/seeders/movie_seeder.ts` : réutilise le même import.
 - Vérification : `node ace movies:upcoming` lancé deux fois : 1 film ajouté la première fois, 0 la seconde.
 
+### Étape 7 : « Prochainement au cinéma »
+
+- Besoin : un rail avec les 6 prochains films, du plus proche au plus lointain.
+- Solution :
+    - `app/controllers/home_controller.ts` : requête des films à venir ; la bannière ne prend que des films déjà sortis.
+    - `app/transformers/movie_transformer.ts` : envoie la date de sortie au front.
+    - `inertia/components/movie_card.tsx` : « Sortie le … » à la place de l'année et de la note.
+    - `inertia/components/movie_rail.tsx`, `inertia/pages/home.tsx` : nouveau rail sans lien « Tout voir », masqué s'il est vide.
+- Vérification : `npm run typecheck` (seulement les erreurs d'origine). Affichage pas encore vérifié dans le navigateur.
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
@@ -106,4 +116,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 7 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 8 et suivantes ne sont pas encore dans ce dépôt.
