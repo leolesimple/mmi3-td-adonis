@@ -9,6 +9,7 @@ node ace db:seed
 npm run dev                          # serveur HTTP
 node ace queue:work --queue=tmdb     # worker, dans un second terminal
 node ace movies:sync 42              # ou --queue, ou --all
+node ace movies:upcoming             # ou --queue
 ```
 
 ## Ma démarche
@@ -67,6 +68,17 @@ node ace movies:sync 42              # ou --queue, ou --all
 - Solution : `commands/movies_sync.ts` (`<id>`, `--queue`, `--all`), tableau des changements, textes longs tronqués, code de sortie 1 en cas d'erreur.
 - Vérification : sans argument, message d'erreur et code de sortie 1. Avec l'identifiant 1, « déjà à jour ».
 
+### Étape 6 : importer les prochaines sorties
+
+- Besoin : ajouter les films qui sortent bientôt en France, sans créer de doublons.
+- Solution :
+    - `app/services/movie_sync_service.ts` : lit 5 pages au maximum, garde les sorties d'aujourd'hui ou plus tard, ajoute ou met à jour par `tmdbId`.
+    - `app/services/tmdb_service.ts` : appel `upcoming` avec `region=FR`.
+    - `app/services/date_service.ts` : « aujourd'hui » à l'heure de Paris, car le `.env` est en UTC.
+    - `app/jobs/import_upcoming_job.ts`, `commands/movies_upcoming.ts` (`--queue`), planification à 2h dans `start/scheduler.ts`, avant la synchro.
+    - `database/seeders/movie_seeder.ts` : réutilise le même import.
+- Vérification : `node ace movies:upcoming` lancé deux fois : 1 film ajouté la première fois, 0 la seconde.
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
@@ -94,4 +106,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 6 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 7 et suivantes ne sont pas encore dans ce dépôt.

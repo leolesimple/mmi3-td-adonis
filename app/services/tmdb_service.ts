@@ -77,6 +77,16 @@ export class TmdbService {
   }
 
   /**
+   * https://developer.themoviedb.org/reference/movie-upcoming-list
+   * Avec region=FR, les dates sont celles des sorties en France.
+   */
+  async upcoming(page: number = 1) {
+    return this.#client
+      .get('movie/upcoming', { searchParams: { page, language: 'fr-FR', region: 'FR' } })
+      .json<{ results: TmdbMovie[]; total_pages: number }>()
+  }
+
+  /**
    * https://developer.themoviedb.org/reference/movie-details
    * La date de sortie renvoyée est celle en salle en France quand elle existe,
    * sinon on garde la date mondiale.

@@ -1,4 +1,5 @@
 import Movie from '#models/movie'
+import { importUpcomingMovies } from '#services/movie_sync_service'
 import tmdb, { toMovieAttributes, type TmdbMovie } from '#services/tmdb_service'
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
 
@@ -22,5 +23,6 @@ export default class extends BaseSeeder {
     const payload = [...movies.values()].map(toMovieAttributes)
 
     await Movie.updateOrCreateMany('tmdbId', payload)
+    await importUpcomingMovies()
   }
 }
