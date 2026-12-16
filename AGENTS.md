@@ -25,7 +25,7 @@ Gestionnaire de paquets : **npm** (`package-lock.json`).
 
 ```sh
 npm run dev                          # serveur HTTP, enregistre aussi les planifications
-node ace queue:work --queue=tmdb     # worker (ajouter mails à partir de l'étape 8)
+node ace queue:work --queue=tmdb,mails     # worker (ajouter mails à partir de l'étape 8)
 node ace migration:run
 node ace db:seed
 node ace movies:sync 42 [--queue]    # ou --all
