@@ -7,7 +7,8 @@ npm install
 node ace migration:run
 node ace db:seed
 npm run dev                          # serveur HTTP
-node ace queue:work --queue=tmdb     # worker, dans un second terminal
+node ace queue:work --queue=tmdb,mails   # worker, dans un second terminal
+npx maildev                          # emails de test : SMTP 1025, http://localhost:1080
 node ace movies:sync 42              # ou --queue, ou --all
 node ace movies:upcoming             # ou --queue
 ```
@@ -91,6 +92,19 @@ node ace movies:upcoming             # ou --queue
 - Avec l'IA : j'ai écrit le modèle et le contrôleur à partir de son plan et de ses relectures (elle m'a donné le code des scopes et la ligne `featured`), et je lui ai délégué l'affichage. Elle a repéré que ma requête « Dernières sorties » demandait `> aujourd'hui` et `<= aujourd'hui` à la fois, donc ne renvoyait rien.
 - Vérification : `npm run typecheck` (seulement les erreurs d'origine).
 
+### Étape 8 : suivre un film à venir
+
+- Besoin : un utilisateur connecté peut suivre un film pas encore sorti et reçoit un email de confirmation, sans que la page attende l'envoi.
+- Solution :
+    - `config/mail.ts`, `start/env.ts`, `.env.example` : `@adonisjs/mail` en SMTP, avec MailDev en local.
+    - `database/migrations/1797414320267_create_movie_follows_table.ts` : table `movie_follows`, unicité (utilisateur, film), suppression en cascade, `notified_at` pour l'étape 9.
+    - `app/models/movie_follow.ts`, `user.ts`, `movie.ts` : relations.
+    - `app/controllers/follows_controller.ts`, `start/routes.ts` : suivre et ne plus suivre, réservé aux connectés ; un film déjà sorti est refusé côté serveur.
+    - `app/controllers/movies_controller.ts`, `inertia/pages/movies/show.tsx` : bouton « M'avertir à la sortie » ou « Ne plus suivre », seulement pour un film à venir.
+    - `app/mails/follow_confirmation.ts`, `app/jobs/send_follow_confirmation_job.ts` : le contrôleur met un job en file `mails`, le worker envoie l'email et retente en cas d'échec.
+- Avec l'IA : elle m'a guidé pour la configuration du mail et un peu tout au long de l'étape 8 pour me débloquer au besoin.
+- Vérification : `npm run typecheck` (seulement les erreurs d'origine). 
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
@@ -110,7 +124,7 @@ Si TMDB échoue sur un film, seul ce film est retenté. Avec un seul job qui bou
 
 ## Schéma du parcours d'une alerte
 
-Pas encore fait (étapes 8 et 9).
+Pas encore fait (étape 9).
 
 ## Ce qui m'a posé problème
 
@@ -118,4 +132,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 8 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 9 et suivantes ne sont pas encore dans ce dépôt.

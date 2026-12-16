@@ -1,9 +1,14 @@
 import env from '#start/env'
 import { MovieSchema } from '#database/schema'
 import { todayInParis } from '#services/date_service'
-import { scope } from '@adonisjs/lucid/orm'
+import MovieFollow from '#models/movie_follow'
+import { hasMany, scope } from '@adonisjs/lucid/orm'
+import type { HasMany } from '@adonisjs/lucid/types/relations'
 
 export default class Movie extends MovieSchema {
+  @hasMany(() => MovieFollow)
+  declare follows: HasMany<typeof MovieFollow>
+
   static upcoming = scope((query) => {
     query.where('releaseDate', '>', todayInParis())
   })

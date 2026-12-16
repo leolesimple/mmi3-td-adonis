@@ -1,4 +1,5 @@
 import Movie from '#models/movie'
+import MovieFollow from '#models/movie_follow'
 import MovieTransformer from '#transformers/movie_transformer'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -21,11 +22,18 @@ export default class MoviesController {
     })
   }
 
-  async show({ params, inertia }: HttpContext) {
+  async show({ params, inertia, auth }: HttpContext) {
     const movie = await Movie.findOrFail(params.id)
+
+    // Un visiteur non connecté ne suit rien
+    const follow = auth.user
+      ? await MovieFollow.query().where('userId', auth.user.id).where('movieId', movie.id).first()
+      : null
 
     return inertia.render('movies/show', {
       movie: MovieTransformer.transform(movie),
+      isUpcoming: movie.isUpcoming,
+      isFollowing: follow !== null,
     })
   }
 }
