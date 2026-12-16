@@ -1,7 +1,17 @@
 import env from '#start/env'
 import { MovieSchema } from '#database/schema'
+import { todayInParis } from '#services/date_service'
+import { scope } from '@adonisjs/lucid/orm'
 
 export default class Movie extends MovieSchema {
+  static upcoming = scope((query) => {
+    query.where('releaseDate', '>', todayInParis())
+  })
+
+  static released = scope((query) => {
+    query.where('releaseDate', '<=', todayInParis())
+  })
+
   get posterUrl(): string | null {
     return this.posterPath ? `${env.get('TMDB_IMAGE_BASE_URL')}/w500${this.posterPath}` : null
   }
@@ -12,5 +22,10 @@ export default class Movie extends MovieSchema {
 
   get releaseYear(): number | null {
     return this.releaseDate ? this.releaseDate.year : null
+  }
+
+  get isUpcoming(): boolean {
+    const releaseDate = this.releaseDate?.toISODate()
+    return !!releaseDate && releaseDate > todayInParis()
   }
 }

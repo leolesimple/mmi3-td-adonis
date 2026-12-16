@@ -5,9 +5,10 @@ import { Link } from '@adonisjs/inertia/react'
 type MovieRailProps = {
   title: string
   movies: Data.Movie.Variants['toSummary'][]
+  upcoming?: boolean
 }
 
-export default function MovieRail({ title, movies }: MovieRailProps) {
+export default function MovieRail({ title, movies, upcoming }: MovieRailProps) {
   if (movies.length === 0) {
     return null
   }
@@ -16,13 +17,13 @@ export default function MovieRail({ title, movies }: MovieRailProps) {
     <section className="rail">
       <div className="rail-header">
         <h2>{title}</h2>
-        <Link route="movies.index">Tout voir ›</Link>
+        {!upcoming && <Link route="movies.index">Tout voir ›</Link>}
       </div>
 
       <ul className="movie-grid">
         {movies.map((movie) => (
           <li key={movie.id}>
-            <MovieCard movie={movie} />
+            <MovieCard movie={movie} upcoming={upcoming} />
           </li>
         ))}
       </ul>

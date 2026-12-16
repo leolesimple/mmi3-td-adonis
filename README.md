@@ -79,6 +79,18 @@ node ace movies:upcoming             # ou --queue
     - `database/seeders/movie_seeder.ts` : réutilise le même import.
 - Vérification : `node ace movies:upcoming` lancé deux fois : 1 film ajouté la première fois, 0 la seconde.
 
+### Étape 7 : « Prochainement au cinéma »
+
+- Besoin : un rail avec les 6 prochains films, du plus proche au plus lointain, avec leur date de sortie. La bannière ne doit montrer que des films déjà sortis.
+- Solution :
+    - `app/models/movie.ts` : scopes `upcoming` et `released`, pour écrire la règle « pas encore sorti » à un seul endroit, et getter `isUpcoming` pour l'étape 8.
+    - `app/controllers/home_controller.ts` : requête des films à venir ; la bannière et « Dernières sorties » utilisent `released`.
+    - `app/transformers/movie_transformer.ts` : la date de sortie est envoyée aux rails.
+    - `inertia/components/movie_card.tsx` : « Sortie le … » à la place de l'année et de la note.
+    - `inertia/components/movie_rail.tsx`, `inertia/pages/home.tsx` : nouveau rail sans lien « Tout voir », masqué s'il est vide.
+- Avec l'IA : j'ai écrit le modèle et le contrôleur à partir de son plan et de ses relectures (elle m'a donné le code des scopes et la ligne `featured`), et je lui ai délégué l'affichage. Elle a repéré que ma requête « Dernières sorties » demandait `> aujourd'hui` et `<= aujourd'hui` à la fois, donc ne renvoyait rien.
+- Vérification : `npm run typecheck` (seulement les erreurs d'origine). [à compléter : ce que tu as observé sur l'accueil]
+
 ## Mon agent IA
 
 J'utilise Claude Code. `AGENTS.md` lui donne la stack, les commandes, les contraintes du TP, les conventions et les interdits.
