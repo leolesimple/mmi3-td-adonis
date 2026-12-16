@@ -89,7 +89,7 @@ node ace movies:upcoming             # ou --queue
     - `inertia/components/movie_card.tsx` : « Sortie le … » à la place de l'année et de la note.
     - `inertia/components/movie_rail.tsx`, `inertia/pages/home.tsx` : nouveau rail sans lien « Tout voir », masqué s'il est vide.
 - Avec l'IA : j'ai écrit le modèle et le contrôleur à partir de son plan et de ses relectures (elle m'a donné le code des scopes et la ligne `featured`), et je lui ai délégué l'affichage. Elle a repéré que ma requête « Dernières sorties » demandait `> aujourd'hui` et `<= aujourd'hui` à la fois, donc ne renvoyait rien.
-- Vérification : `npm run typecheck` (seulement les erreurs d'origine). [à compléter : ce que tu as observé sur l'accueil]
+- Vérification : `npm run typecheck` (seulement les erreurs d'origine).
 
 ## Mon agent IA
 
@@ -118,4 +118,4 @@ Pas encore fait (étapes 8 et 9).
 
 ## Ce que je n'ai pas compris ou pas terminé
 
-Les étapes 7 et suivantes ne sont pas encore dans ce dépôt.
+Les étapes 8 et suivantes ne sont pas encore dans ce dépôt.
