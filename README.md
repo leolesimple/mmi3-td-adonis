@@ -103,7 +103,7 @@ node ace movies:upcoming             # ou --queue
     - `app/controllers/movies_controller.ts`, `inertia/pages/movies/show.tsx` : bouton « M'avertir à la sortie » ou « Ne plus suivre », seulement pour un film à venir.
     - `app/mails/follow_confirmation.ts`, `app/jobs/send_follow_confirmation_job.ts` : le contrôleur met un job en file `mails`, le worker envoie l'email et retente en cas d'échec.
 - Avec l'IA : elle m'a guidé pour la configuration du mail et un peu tout au long de l'étape 8 pour me débloquer au besoin.
-- Vérification : `npm run typecheck` (seulement les erreurs d'origine). 
+- Vérification : `npm run typecheck` (seulement les erreurs d'origine). Avec le serveur, le worker et MailDev lancés, j'ai suivi un film à venir et reçu l'email de confirmation sur http://localhost:1080.
 
 ## Mon agent IA
 
