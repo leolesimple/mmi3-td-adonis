@@ -20,4 +20,8 @@ export interface ApiDefinition {
     store: typeof routes['session.store']
     destroy: typeof routes['session.destroy']
   }
+  follows: {
+    store: typeof routes['follows.store']
+    destroy: typeof routes['follows.destroy']
+  }
 }
